@@ -2677,7 +2677,7 @@ takeUpDesk = (key)->
     await refreshDesk()
   location.replace "/#pages"
 
-# Press the Pages key, and every page on the desk is laid out, the latest first, at true relative size,
+# Press Open…, and every page on the desk is laid out, the latest first, at true relative size,
 # with a fresh sheet to start on
 desk = $ ".desk"
 
@@ -2820,12 +2820,16 @@ loadMarkdown = (md)->
   slideCarriage 0
   window.scrollTo 0, 0
 
-# Each sheet prints on paper of its own size, the way it's fed in, and fills it. Safari keeps to whatever paper is
-# picked in its print dialog, so there, if that's bigger than the sheet, the sheet comes out at its true size in the
-# middle, with trim marks at the corners to cut it out by. (Chrome measures print media queries against the window,
-# not the paper, so the marks are left to Safari, which measures them against the paper. The room above the sheet is a
-# border, not a margin, since a margin at the top of a printed page is dropped.)
-isSafari = /^((?!chrome|chromium|crios|fxios|android).)*safari/i.test navigator.userAgent
+# Each sheet prints on paper of its own size, the way it's fed in, and fills it. Safari (and every browser on an
+# iPhone or iPad, which all print with WebKit) keeps to whatever paper is picked in its print dialog, so there, if
+# that's bigger than the sheet, the sheet comes out at its true size in the middle, with trim marks at the corners to
+# cut it out by. (Chrome measures print media queries against the window, not the paper, so the marks are left to
+# WebKit, which measures them against the paper. The room above the sheet is a border, not a margin, since a margin
+# at the top of a printed page is dropped.)
+# WebKit also lays a printed page out a quarter wider than the paper and shrinks it to fit, which prints a CSS inch a
+# fifteenth too big (a pixel as 0.8 point, not 0.75), so there the sheet is zoomed down to come out true to size.
+printsWithWebKit = /AppleWebKit/.test(navigator.userAgent) and not /Chrome\/|Chromium\//.test navigator.userAgent
+webKitZoom = 0.75 / 0.8
 
 $("#print").onclick = ()->
   printElm = $ ".print"
@@ -2836,11 +2840,12 @@ $("#print").onclick = ()->
     .print .leaf { width: #{geo.w}in; height: #{geo.h}in; }
   """
   style.textContent += """
-    @media print and (min-width: #{geo.w + 0.8}in), print and (min-height: #{geo.h + 0.9}in) {
+    .print { zoom: #{webKitZoom}; }
+    @media print and (min-width: #{(geo.w + 0.8) * webKitZoom}in), print and (min-height: #{(geo.h + 0.9) * webKitZoom}in) {
       .print .leaf { box-sizing: content-box; margin: 0 auto; border-top: .5in solid transparent; }
       .print .trim { display: block; }
     }
-  """ if isSafari
+  """ if printsWithWebKit
   printElm.append style
   for _, p in layout.pages
     leaf = document.createElement "div"

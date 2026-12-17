@@ -75,7 +75,7 @@ column. Columns spread out across the line when they fit, and wrap within a shar
 ## Every page has a link
 
 Each page lives at its own link, `/s/…`, and is saved there as you type — so whatever's on the page is always ready to
-share. Visiting the site takes you to the page you were last working on, and New page (under the Pages key) feeds
+share. Visiting the site takes you to the page you were last working on, and New page (under Open…) feeds
 in a fresh one at a new link (Back returns to the one before). To share a page, share its link — it's the one in the
 address bar.
 
@@ -84,7 +84,7 @@ pages, Edit brings up the machine, and Save (in the same spot) puts it away agai
 (an open link picks up changes when they come back to it), and their Edit key makes them a copy of their own, at its
 own link.
 
-Your pages are on your desk. The Pages key lays them all out, the latest first, at true relative size; pick one to
+Your pages are on your desk. Open… lays them all out, the latest first, at true relative size; pick one to
 type on, or × to throw it away. The desk is a key your browser keeps (the server knows only its hash). To have your
 pages on another device, press Copy the desk's link there and open it on that device: it takes up the same desk, so
 every page on it can be found and edited from either. Anyone with the desk's link can edit your pages, so keep it to
